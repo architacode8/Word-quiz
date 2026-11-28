@@ -1,36 +1,69 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-	<title>Guess The Word</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-
-<link rel="stylesheet" type="text/css" href="game.css">
+	<title>Guess The Word!</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="game.css">
 </head>
-<body>
-<h4 id="player1_name"></h4>
-<span id="player1_score"></span>
-<h4 id="player2_name"></h4>
-<span id="player2_score"></span>
-<div class="container">
-	<center>
-		<h2 style="color: white;">Guess The Word!</h2>
-<h3 id="player_question"></h3>
-<h3 id="player_answer"></h3>
-<div id="output"class="col-lg-6"></div>
-		<br>
-		<br>
 
-		<label>Send Your Word: <b style="color: red">Try putting word which has 5 or more alphabet</b></label>
-<input type="text"id="word"class="form-control"placeholder="Word">
-		<br>
-<button onclick="send()"class="btn btn-success"style="width:30%;">SEND</button>
-	</center>
-</div>
+<body class="game-page turn-p2">
 
-<script src="game_page.js"></script>
+	<!-- PPT Slide-Change Turn Transition Overlay -->
+	<div id="slide_transition" class="slide-overlay">
+		<div class="slide-content">
+			<div class="slide-tag">NEXT TURN</div>
+			<h1 id="slide_title">Player Turn!</h1>
+			<p id="slide_subtitle">Get ready to guess...</p>
+		</div>
+	</div>
+
+	<!-- Top Kahoot Scoreboard Bar -->
+	<header class="topbar">
+		<div id="p1_score_card" class="score-pill p1-pill">
+			<span class="shape-icon">&#9650;</span>
+			<span id="player1_name" class="player-label">Player 1</span>
+			<span id="player1_score" class="score-number">0</span>
+		</div>
+
+		<div class="center-header">
+			<h2 class="topbar-title">Guess The Word!</h2>
+			<a href="index.html" class="back-link">Change Players</a>
+		</div>
+
+		<div id="p2_score_card" class="score-pill p2-pill active-turn">
+			<span class="shape-icon">&#9670;</span>
+			<span id="player2_name" class="player-label">Player 2</span>
+			<span id="player2_score" class="score-number">0</span>
+		</div>
+	</header>
+
+	<!-- Main Game Area -->
+	<main class="game-container">
+		<div class="turn-banner">
+			<div class="turn-chip question-chip">
+				<span id="player_question">Question Turn: Player 1</span>
+			</div>
+			<div class="turn-chip answer-chip">
+				<span id="player_answer">Answer Turn: Player 2</span>
+			</div>
+		</div>
+
+		<!-- Questioner Input Box -->
+		<div id="send_box" class="kahoot-card">
+			<h3 id="ask_prompt" class="card-heading">Ask a Word</h3>
+			<p class="rule-note">Enter a secret word with <b>5 or more letters</b></p>
+			<input type="password" id="word" class="kahoot-input" placeholder="Type secret word here...">
+			<p id="word_error" class="error-text"></p>
+			<button onclick="send()" class="kahoot-btn btn-green">SEND WORD</button>
+		</div>
+
+		<!-- Guesser Output Box -->
+		<div id="output" class="kahoot-card hidden-card"></div>
+	</main>
+
+	<script src="game_page.js"></script>
 </body>
+
 </html>

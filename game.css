@@ -1,36 +1,503 @@
-body
-{
-	background:whitesmoke;
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
 }
 
-	.login_div1 , .login_div2
-	{
-		background: white;
-		padding: 10px;
-		float: none;
-		border-radius: 15px;
-	}
+body {
+	font-family: 'Montserrat', Arial, sans-serif;
+	min-height: 100vh;
+	color: #333;
+	transition: background-color 0.5s ease;
+}
 
+/* ==================== LOBBY / LOGIN PAGE ==================== */
+body.lobby-page {
+	background-color: #46178f;
+	background-image: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 25%),
+					  radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 30%);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	padding: 30px 16px 16px;
+}
 
-#player1_name , #player2_name
-{
+.lobby-container {
+	width: 100%;
+	max-width: 720px;
+	text-align: center;
+	margin: auto 0;
+}
+
+.logo-badge {
 	display: inline-block;
-	margin-left: 20px;
+	background: #ffa602;
+	color: #2b0d59;
+	font-weight: 800;
+	font-size: 13px;
+	letter-spacing: 2px;
+	padding: 6px 16px;
+	border-radius: 20px;
+	margin-bottom: 12px;
+	box-shadow: 0 4px 0 #c77d00;
 }
-#word
-{
-	width: 60%;
+
+.game-title {
+	color: #ffffff;
+	font-size: 42px;
+	font-weight: 800;
+	margin-bottom: 6px;
+	text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
 }
-#word_display
-{
-	letter-spacing: 5px;
+
+.game-subtitle {
+	color: #e2d4f7;
+	font-size: 16px;
+	font-weight: 600;
+	margin-bottom: 30px;
 }
-#output
-{
-background: white;
-border-radius: 10px;
-border-top: 10px solid #AA4465;
-padding: 10px;
-float: none;
-text-align: left;
+
+.login-cards {
+	display: flex;
+	gap: 20px;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin-bottom: 28px;
+}
+
+.login-card {
+	background: #ffffff;
+	border-radius: 12px;
+	padding: 24px 20px;
+	width: 100%;
+	max-width: 320px;
+	text-align: left;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.p1-card {
+	border-top: 8px solid #e21b3c;
+}
+
+.p2-card {
+	border-top: 8px solid #1368ce;
+}
+
+.player-badge {
+	display: inline-block;
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 14px;
+	padding: 6px 14px;
+	border-radius: 6px;
+	margin-bottom: 14px;
+}
+
+.p1-badge {
+	background-color: #e21b3c;
+}
+
+.p2-badge {
+	background-color: #1368ce;
+}
+
+.login-card label {
+	display: block;
+	font-size: 13px;
+	font-weight: 700;
+	color: #555;
+	margin-bottom: 6px;
+}
+
+/* ==================== INPUTS & KAHOOT BUTTONS ==================== */
+.kahoot-input {
+	width: 100%;
+	padding: 12px 14px;
+	font-size: 16px;
+	font-family: 'Montserrat', Arial, sans-serif;
+	font-weight: 600;
+	border: 2px solid #dcdcdc;
+	border-radius: 8px;
+	outline: none;
+	text-align: center;
+	transition: border-color 0.2s;
+}
+
+.kahoot-input:focus {
+	border-color: #46178f;
+}
+
+.kahoot-btn {
+	font-family: 'Montserrat', Arial, sans-serif;
+	font-size: 17px;
+	font-weight: 800;
+	color: #ffffff;
+	border: none;
+	border-radius: 8px;
+	padding: 14px 28px;
+	cursor: pointer;
+	letter-spacing: 0.5px;
+	transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.kahoot-btn:active {
+	transform: translateY(3px);
+}
+
+.play-btn {
+	width: 240px;
+	font-size: 19px;
+}
+
+.btn-green {
+	background-color: #26890c;
+	box-shadow: 0 5px 0 #195e07;
+}
+
+.btn-green:active {
+	box-shadow: 0 2px 0 #195e07;
+}
+
+.btn-blue {
+	background-color: #1368ce;
+	box-shadow: 0 5px 0 #0c478f;
+}
+
+.btn-blue:active {
+	box-shadow: 0 2px 0 #0c478f;
+}
+
+.btn-yellow {
+	background-color: #d89e00;
+	box-shadow: 0 5px 0 #9e7300;
+}
+
+.btn-yellow:active {
+	box-shadow: 0 2px 0 #9e7300;
+}
+
+/* ==================== FOOTER ==================== */
+.v1-footer {
+	margin-top: 32px;
+	padding: 12px 20px;
+	background: rgba(0, 0, 0, 0.22);
+	border-radius: 30px;
+	color: #e8dcfb;
+	font-size: 13px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.v1-footer a {
+	color: #ffa602;
+	text-decoration: none;
+	font-weight: 700;
+	border-bottom: 2px solid #ffa602;
+	padding-bottom: 1px;
+}
+
+.v1-footer a:hover {
+	color: #ffffff;
+	border-bottom-color: #ffffff;
+}
+
+/* ==================== GAME PAGE & TURN THEMES ==================== */
+body.game-page {
+	padding-bottom: 40px;
+}
+
+/* Player 1's Turn Theme (Kahoot Red) */
+body.turn-p1 {
+	background-color: #b8142f;
+	background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 30%);
+}
+
+/* Player 2's Turn Theme (Kahoot Blue) */
+body.turn-p2 {
+	background-color: #0e52a3;
+	background-image: radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 30%);
+}
+
+/* Top Scoreboard Bar */
+.topbar {
+	background: rgba(0, 0, 0, 0.25);
+	padding: 14px 24px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.score-pill {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: #ffffff;
+	padding: 8px 16px;
+	border-radius: 10px;
+	box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+	opacity: 0.78;
+	transition: transform 0.3s, opacity 0.3s;
+}
+
+.score-pill.active-turn {
+	opacity: 1;
+	transform: scale(1.06);
+	outline: 3px solid #ffa602;
+}
+
+.p1-pill .shape-icon {
+	color: #e21b3c;
+	font-size: 16px;
+}
+
+.p2-pill .shape-icon {
+	color: #1368ce;
+	font-size: 16px;
+}
+
+.player-label {
+	font-weight: 700;
+	font-size: 15px;
+	color: #333;
+}
+
+.score-number {
+	background: #46178f;
+	color: #ffffff;
+	font-weight: 800;
+	font-size: 16px;
+	padding: 4px 10px;
+	border-radius: 6px;
+}
+
+.center-header {
+	text-align: center;
+}
+
+.topbar-title {
+	color: #ffffff;
+	font-size: 22px;
+	font-weight: 800;
+}
+
+.back-link {
+	color: #ffe08a;
+	font-size: 12px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.back-link:hover {
+	text-decoration: underline;
+}
+
+/* Main Game Container */
+.game-container {
+	max-width: 580px;
+	margin: 30px auto 0;
+	padding: 0 16px;
+	text-align: center;
+}
+
+.turn-banner {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 22px;
+}
+
+.turn-chip {
+	background: rgba(255, 255, 255, 0.18);
+	color: #ffffff;
+	padding: 8px 16px;
+	border-radius: 20px;
+	font-size: 14px;
+	font-weight: 700;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.answer-chip {
+	background: #ffa602;
+	color: #2b0d59;
+	border-color: #ffffff;
+}
+
+.kahoot-card {
+	background: #ffffff;
+	border-radius: 14px;
+	padding: 28px 24px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+	border-top: 10px solid #46178f;
+}
+
+.hidden-card {
+	display: none;
+}
+
+.card-heading {
+	font-size: 22px;
+	font-weight: 800;
+	color: #2b0d59;
+	margin-bottom: 10px;
+}
+
+.rule-note {
+	font-size: 14px;
+	color: #666;
+	margin-bottom: 18px;
+}
+
+.kahoot-card .kahoot-input {
+	margin-bottom: 14px;
+}
+
+.error-text {
+	color: #e21b3c;
+	font-size: 13px;
+	font-weight: 700;
+	min-height: 20px;
+	margin-bottom: 10px;
+}
+
+/* Word Puzzle Display */
+.word-puzzle {
+	background: #f3effa;
+	border: 2px dashed #46178f;
+	border-radius: 10px;
+	padding: 16px;
+	font-size: 28px;
+	font-weight: 800;
+	letter-spacing: 6px;
+	text-transform: uppercase;
+	color: #2b0d59;
+	margin: 14px 0 8px;
+}
+
+.length-badge {
+	font-size: 13px;
+	font-weight: 700;
+	color: #666;
+	margin-bottom: 16px;
+}
+
+.btn-row {
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+	margin-top: 10px;
+}
+
+.btn-row .kahoot-btn {
+	flex: 1;
+}
+
+/* Subtle Closeness Hints */
+.hint-box {
+	min-height: 24px;
+	font-size: 14px;
+	font-weight: 700;
+	padding: 8px 12px;
+	border-radius: 8px;
+	margin-bottom: 8px;
+}
+
+.hint-box:empty {
+	display: none;
+}
+
+.hint-hot {
+	background: #ffe0e0;
+	color: #b80000;
+}
+
+.hint-warm {
+	background: #fff0d6;
+	color: #b35900;
+}
+
+.hint-lukewarm {
+	background: #fff9d6;
+	color: #7a6200;
+}
+
+.hint-cold {
+	background: #e0f2ff;
+	color: #005299;
+}
+
+.hint-correct {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.hint-neutral {
+	background: #f1f1f1;
+	color: #444;
+}
+
+/* ==================== PPT SLIDE-CHANGE TRANSITION ==================== */
+.slide-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 999;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transform: translateX(100%);
+	transition: transform 0.45s ease-in-out;
+	pointer-events: none;
+}
+
+.slide-overlay.show-slide {
+	transform: translateX(0);
+	pointer-events: auto;
+}
+
+.slide-p1 {
+	background: #e21b3c;
+}
+
+.slide-p2 {
+	background: #1368ce;
+}
+
+.slide-content {
+	text-align: center;
+	color: #ffffff;
+	padding: 32px;
+	background: rgba(0, 0, 0, 0.2);
+	border-radius: 16px;
+	border: 3px solid rgba(255, 255, 255, 0.4);
+	max-width: 90%;
+}
+
+.slide-tag {
+	display: inline-block;
+	background: #ffa602;
+	color: #2b0d59;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 2px;
+	padding: 5px 14px;
+	border-radius: 20px;
+	margin-bottom: 14px;
+}
+
+.slide-content h1 {
+	font-size: 34px;
+	font-weight: 800;
+	margin-bottom: 8px;
+}
+
+.slide-content p {
+	font-size: 16px;
+	font-weight: 600;
+	opacity: 0.92;
 }

@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 	<title>Guess The Word</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-
-<link rel="stylesheet" type="text/css" href="game.css">
-
-<script src="game_login.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="game.css">
 </head>
-<body>
-<center>
-<h1>Word Game</h1>
-<div class="col-lg-4 col-sm-8 col-xs-11 login_div1">
-<h3>Player 1 login</h3>
-<label>Username: </label>
-<input type="text" id="player1_name_input"class="form-control"placeholder="Enter Player 1 name">
-<br>
-</div>
-<br>
-<div class="col-lg-4 col-sm-8 col-xs-11 login_div2">
-<h3>Player 2 login</h3>
-<label>Username:</label>
-<input type="text"id="player2_name_input"class="form-control"placeholder="Enter Player 2 name">
-<br>
-</div>
-<br>
-<button style="width:30%"class="btn btn-danger"onclick="addUser()">LOGIN</button>
-</center>
 
+<body class="lobby-page">
 
+	<div class="lobby-container">
+		<div class="logo-badge">WORD QUIZ</div>
+		<h1 class="game-title">Guess The Word!</h1>
+		<p class="game-subtitle">2-Player Word Battle</p>
 
+		<div class="login-cards">
+			<div class="login-card p1-card">
+				<div class="player-badge p1-badge">&#9650; Player 1</div>
+				<label for="player1_name_input">Nickname</label>
+				<input type="text" id="player1_name_input" class="kahoot-input" placeholder="Enter Player 1 name">
+			</div>
 
+			<div class="login-card p2-card">
+				<div class="player-badge p2-badge">&#9670; Player 2</div>
+				<label for="player2_name_input">Nickname</label>
+				<input type="text" id="player2_name_input" class="kahoot-input" placeholder="Enter Player 2 name">
+			</div>
+		</div>
 
+		<button class="kahoot-btn btn-green play-btn" onclick="addUser()">LET'S PLAY!</button>
+	</div>
 
+	<footer class="v1-footer">
+		<p>First built in 2020 when I was 12 👣&bull; <a href="v1/index.html">Open Original Version (v1)</a></p>
+	</footer>
+
+	<script src="game_login.js"></script>
 </body>
+
 </html>

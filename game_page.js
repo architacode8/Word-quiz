@@ -1,5 +1,15 @@
-var player1_name = localStorage.getItem("player1_name") || "Player 1";
-var player2_name = localStorage.getItem("player2_name") || "Player 2";
+var player1_name = localStorage.getItem("player1_name");
+var player2_name = localStorage.getItem("player2_name");
+
+if (!player1_name || !player2_name) {
+	window.location = "index.html";
+}
+
+function changePlayers() {
+	localStorage.removeItem("player1_name");
+	localStorage.removeItem("player2_name");
+	window.location = "index.html";
+}
 
 var player1_score = 0;
 var player2_score = 0;
